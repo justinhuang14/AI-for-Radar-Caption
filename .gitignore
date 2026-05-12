@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+.cursor/
+
+# Generated datasets and experiment outputs
+dataset_out/
+outputs/
+data/
+
+# Model checkpoints and large ML artifacts
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+
+# Logs and temporary files
+*.log
+*.tmp
+bad_images.txt
+
+# OS files
+.DS_Store
+Thumbs.db
