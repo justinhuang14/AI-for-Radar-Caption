@@ -17,7 +17,11 @@ env/
 .cursor/
 
 # Generated datasets and experiment outputs
-dataset_out/
+dataset_out/*
+!dataset_out/rd/
+!dataset_out/rd/**
+!dataset_out/jsonl/
+!dataset_out/jsonl/**
 outputs/
 data/
 

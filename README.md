@@ -11,7 +11,7 @@ This repository contains four main stages:
 3. Fine-tune `Salesforce/blip-image-captioning-base` on the generated RD-caption pairs.
 4. Evaluate model outputs with count, direction, motion, distance, clutter, and scenario-summary metrics.
 
-The generated dataset and model checkpoints can be large, so they are intentionally treated as reproducible artifacts rather than source files.
+The generated RD map images and matching caption JSONL files are included in this repository for direct training and evaluation. Model checkpoints and experiment outputs are still treated as reproducible artifacts rather than source files.
 
 ## Repository Layout
 
@@ -39,6 +39,13 @@ outputs/
 `-- blip-radar-caption/
     |-- final/          # Fine-tuned BLIP checkpoint
     `-- eval_semantic/  # Evaluation outputs and metrics
+```
+
+Committed dataset contents:
+
+```text
+dataset_out/rd/      # 12,000 PNG RD maps, about 1.06 GiB
+dataset_out/jsonl/   # train/val/test captions, about 7.2 MiB
 ```
 
 ## Installation
@@ -118,13 +125,16 @@ Reported metrics include target-count accuracy, relaxed direction and motion F1,
 
 ## Data and Checkpoint Policy
 
-The generated dataset and checkpoints are reproducible but can be large. For a clean GitHub repository, do not commit full `dataset_out/` or `outputs/` directories by default.
+The RD maps and corresponding caption splits are committed so the training and evaluation scripts can run without regenerating the dataset first. The committed dataset is about 1.07 GiB total:
 
-Recommended options:
+- `dataset_out/rd/`: 12,000 PNG RD maps, about 1.06 GiB
+- `dataset_out/jsonl/`: train/val/test JSONL caption files, about 7.2 MiB
 
-- Commit only source code, README, dependency files, and a few small examples.
-- Upload the full dataset/checkpoints to GitHub Releases, Hugging Face Datasets/Models, Google Drive, OneDrive, or another artifact store.
-- If examples are useful, include a very small sample such as one scenario JSON and several RD map PNGs under an `examples/` directory.
+Keep the following out of Git because they are generated or can become much larger:
+
+- `dataset_out/scenarios/`
+- `outputs/`
+- model checkpoints such as `*.pt`, `*.pth`, `*.ckpt`, `*.bin`, and `*.safetensors`
 
 ## Recommended Files to Commit
 
@@ -156,7 +166,7 @@ infer.py
 Avoid committing:
 
 ```text
-dataset_out/
+dataset_out/scenarios/
 outputs/
 __pycache__/
 .venv/
